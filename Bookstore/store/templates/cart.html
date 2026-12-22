@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align:center; margin-bottom: 20px;">🛒 Your Cart</h2>
+
+<div class="cart-container">
+
+{% for item in items %}
+    <div class="cart-card">
+        
+        <!-- Book Image -->
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Book">
+
+        <div class="cart-details">
+            <h3>{{ item.book.title }}</h3>
+            <p class="price">₹{{ item.book.price }}</p>
+            <p class="qty">Quantity: {{ item.quantity }}</p>
+        </div>
+
+    </div>
+{% empty %}
+    <p style="text-align:center;">Your cart is empty 😢</p>
+{% endfor %}
+
+</div>
+
+{% if items %}
+    <div class="checkout">
+        <a href="{% url 'place_order' %}" class="btn">Place Order ✅</a>
+    </div>
+{% endif %}
+
+<style>
+.cart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.cart-card:hover {
+    transform: scale(1.02);
+}
+
+.cart-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 15px;
+}
+
+.cart-details h3 {
+    margin: 0;
+}
+
+.price {
+    color: #27ae60;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.qty {
+    color: #555;
+}
+
+.checkout {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    background: #e67e22;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d35400;
+}
+</style>
+
+{% endblock %}
